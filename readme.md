@@ -1,12 +1,72 @@
-# YOLO Crack Segmentation
+# YOLO Crack Detection
 
-This project demonstrates the use of **YOLO (You Only Look Once)** for detecting and segmenting cracks in images. The goal is to identify cracks in various surfaces, such as roads, buildings, and infrastructure, enabling automated monitoring and maintenance. **YOLOv11**, an advanced version of the YOLO algorithm, will be utilized for segmentation, allowing for faster and more accurate detection of cracks in images.
+Crack detection and segmentation using YOLOv11. Designed for automated infrastructure inspection — roads, bridges, and buildings — with a Streamlit web interface for image upload and visualization.
 
-By leveraging the power of **YOLOv11** for crack segmentation, this project aims to automate the detection process, making it easier to identify damage or deterioration in infrastructure without the need for manual inspection. This can significantly improve efficiency, reduce human error, and help maintain safer environments.
+## Features
 
-Key features of this project include:
-- **Real-time crack detection**: Using YOLOv11 for fast and reliable segmentation.
-- **High accuracy**: YOLOv11 is optimized for precise detection of cracks, even in complex or cluttered images.
-- **Versatility**: Can be applied to various surfaces like roads, bridges, and buildings, improving infrastructure management.
+- Crack segmentation using YOLOv11 (both `s` and `m` model variants)
+- Streamlit web interface for image upload and real-time inference
+- Standalone CLI inference script
+- Bounding box and mask overlay visualization
 
-This project serves as a foundation for more advanced applications in infrastructure monitoring and predictive maintenance, offering a powerful tool for automated crack detection.
+## Setup
+
+```bash
+git clone https://github.com/Pranavharshans/Yolo-CrackDetection.git
+cd Yolo-CrackDetection
+pip install ultralytics opencv-python streamlit pillow numpy
+```
+
+Place your trained YOLO model (`.pt` file) in the project directory and update the model path in `interface.py` or `run.py`.
+
+## Usage
+
+### Streamlit Web Interface
+
+```bash
+streamlit run interface.py
+```
+
+Upload an image (JPG/PNG) and view detected cracks with bounding boxes and segmentation masks.
+
+### CLI Inference
+
+```bash
+python run.py
+```
+
+Runs inference on a specified test image and displays the result using OpenCV.
+
+## Benchmark Results
+
+Validation results comparing YOLOv11s-seg vs YOLOv11m-seg across different epoch counts.
+
+### YOLOv11s-seg
+
+| Epochs | Box mAP50 | Box mAP50-95 | Mask mAP50 | Mask mAP50-95 |
+|--------|-----------|-------------|------------|---------------|
+| 3 | 23.3% | 7.9% | 21.9% | 5.1% |
+| 10 | 77.4% | 56.1% | 59.9% | 21.3% |
+| 20 | 79.9% | 61.2% | 65.3% | 22.1% |
+| **30** | **80.1%** | **63.5%** | **66.2%** | **22.2%** |
+
+### YOLOv11m-seg
+
+| Epochs | Box mAP50 | Box mAP50-95 | Mask mAP50 | Mask mAP50-95 |
+|--------|-----------|-------------|------------|---------------|
+| 3 | 25.6% | 11.2% | 10.1% | 2.4% |
+| 10 | 77.6% | 55.9% | 63.9% | 21.3% |
+| 20 | 80.1% | 60.9% | 62.2% | 21.7% |
+| **30** | **80.1%** | **63.4%** | **66.2%** | **22.2%** |
+
+Full results in [trialsAndResults.md](trialsAndResults.md).
+
+## Project Structure
+
+```
+Yolo-CrackDetection/
+├── interface.py          # Streamlit web app
+├── run.py                # CLI inference script
+├── trialsAndResults.md   # Detailed validation metrics
+└── README.md             # This file
+```
